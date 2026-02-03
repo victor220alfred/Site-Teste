@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Button } from '../components/ui/button';
 import { Card, CardContent } from '../components/ui/card';
 import { 
@@ -9,23 +9,15 @@ import {
   Users, 
   Award, 
   Calendar, 
-  Stethoscope,
-  Activity,
-  Microscope,
-  HeartPulse,
-  Star,
   CheckCircle2,
   MessageCircle
 } from 'lucide-react';
 import { mockData } from '../data/mock';
+import { HeroSection } from '../components/HeroSection';
+import { SpecialtiesSection } from '../components/SpecialtiesSection';
+import { TestimonialsSection } from '../components/TestimonialsSection';
 
 const Home = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
   const handleWhatsAppClick = () => {
     window.open(`https://wa.me/${mockData.contact.whatsapp.replace(/\D/g, '')}?text=Olá! Gostaria de agendar uma consulta na Clínica MedPrime.`, '_blank');
   };
@@ -61,82 +53,10 @@ const Home = () => {
       </header>
 
       {/* Hero Section */}
-      <section className="relative pt-24 pb-20 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-white to-gray-50 opacity-70"></div>
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200 rounded-full blur-3xl opacity-20"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20"></div>
-        
-        <div className={`container mx-auto px-4 relative z-10 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-block mb-4 px-4 py-2 bg-blue-100 rounded-full">
-                <span className="text-blue-700 text-sm font-semibold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4" />
-                  Atendimento de Excelência
-                </span>
-              </div>
-              <h2 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                Cuidar da sua <span className="text-blue-600">saúde</span> começa com um atendimento de confiança
-              </h2>
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-                Consultas e exames com profissionais qualificados em uma estrutura moderna e acolhedora. Agende sua consulta rapidamente pelo WhatsApp.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
-                  onClick={handleWhatsAppClick}
-                  size="lg"
-                  className="bg-green-600 hover:bg-green-700 text-white text-lg py-6 px-8 gap-3 transition-all duration-300 hover:scale-105 shadow-xl"
-                >
-                  <MessageCircle className="w-5 h-5" />
-                  Agendar pelo WhatsApp
-                </Button>
-                <Button 
-                  onClick={scrollToSpecialties}
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-blue-600 text-blue-600 hover:bg-blue-50 text-lg py-6 px-8 transition-all duration-300"
-                >
-                  Ver Especialidades
-                </Button>
-              </div>
-              <div className="mt-10 flex items-center gap-8">
-                <div className="flex items-center gap-2">
-                  <div className="flex -space-x-2">
-                    {[1, 2, 3, 4].map((i) => (
-                      <div key={i} className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-white"></div>
-                    ))}
-                  </div>
-                  <span className="text-sm text-gray-600">+500 pacientes atendidos</span>
-                </div>
-              </div>
-            </div>
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400 to-blue-600 rounded-3xl blur-2xl opacity-20 animate-pulse"></div>
-              <img 
-                src="https://images.pexels.com/photos/7108324/pexels-photo-7108324.jpeg" 
-                alt="Clínica MedPrime" 
-                className="relative rounded-3xl shadow-2xl w-full h-[500px] object-cover"
-              />
-              <div className="absolute bottom-6 left-6 right-6 bg-white/95 backdrop-blur-md rounded-2xl p-6 shadow-xl">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-600 mb-1">Avaliação dos Pacientes</p>
-                    <div className="flex gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star key={star} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                      ))}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-3xl font-bold text-blue-600">4.9</p>
-                    <p className="text-xs text-gray-600">de 5.0</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroSection 
+        onWhatsAppClick={handleWhatsAppClick}
+        onScrollToSpecialties={scrollToSpecialties}
+      />
 
       {/* About Section */}
       <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
@@ -182,46 +102,7 @@ const Home = () => {
       </section>
 
       {/* Specialties Section */}
-      <section id="specialties" className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4 px-4 py-2 bg-blue-100 rounded-full">
-              <span className="text-blue-700 text-sm font-semibold">Especialidades</span>
-            </div>
-            <h3 className="text-4xl font-bold text-gray-900 mb-4">
-              Nossas Especialidades Médicas
-            </h3>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Profissionais qualificados em diversas áreas da medicina para cuidar da sua saúde
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {mockData.specialties.map((specialty, index) => {
-              const icons = {
-                'Clínica Geral': Stethoscope,
-                'Cardiologia': HeartPulse,
-                'Dermatologia': Heart,
-                'Gastroenterologia': Activity,
-                'Exames Laboratoriais': Microscope,
-                'Exames de Imagem': Activity
-              };
-              const Icon = icons[specialty.name] || Stethoscope;
-              
-              return (
-                <Card key={index} className="group hover:shadow-xl transition-all duration-300 border-2 border-gray-100 hover:border-blue-200 overflow-hidden">
-                  <CardContent className="p-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-8 h-8 text-white" />
-                    </div>
-                    <h4 className="text-xl font-bold text-gray-900 mb-3">{specialty.name}</h4>
-                    <p className="text-gray-600 leading-relaxed">{specialty.description}</p>
-                  </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <SpecialtiesSection />
 
       {/* Differentials Section */}
       <section className="py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white relative overflow-hidden">
@@ -268,44 +149,7 @@ const Home = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4 px-4 py-2 bg-blue-100 rounded-full">
-              <span className="text-blue-700 text-sm font-semibold">Depoimentos</span>
-            </div>
-            <h3 className="text-4xl font-bold text-gray-900 mb-4">
-              O Que Nossos Pacientes Dizem
-            </h3>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Experiências reais de quem confia na Clínica MedPrime
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {mockData.testimonials.map((testimonial, index) => (
-              <Card key={index} className="border-2 border-gray-100 hover:shadow-xl transition-all duration-300">
-                <CardContent className="p-6">
-                  <div className="flex gap-1 mb-4">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-gray-700 mb-6 leading-relaxed italic">"{testimonial.comment}"</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white font-bold">
-                      {testimonial.name.charAt(0)}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                      <p className="text-sm text-gray-600">{testimonial.specialty}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TestimonialsSection />
 
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-green-600 to-green-700 text-white relative overflow-hidden">
