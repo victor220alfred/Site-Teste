@@ -1,20 +1,17 @@
 import React from 'react';
 import { Button } from '../components/ui/button';
-import { Card, CardContent } from '../components/ui/card';
 import { 
   Phone, 
   MapPin, 
   Clock, 
-  Heart, 
-  Users, 
-  Award, 
-  Calendar, 
-  CheckCircle2,
+  Heart,
   MessageCircle
 } from 'lucide-react';
 import { mockData } from '../data/mock';
 import { HeroSection } from '../components/HeroSection';
+import { AboutSection } from '../components/AboutSection';
 import { SpecialtiesSection } from '../components/SpecialtiesSection';
+import { DifferentialsSection } from '../components/DifferentialsSection';
 import { TestimonialsSection } from '../components/TestimonialsSection';
 
 const Home = () => {
@@ -59,94 +56,13 @@ const Home = () => {
       />
 
       {/* About Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="relative">
-              <img 
-                src="https://images.unsplash.com/photo-1516841273335-e39b37888115?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwxfHxoZWFsdGhjYXJlJTIwcHJvZmVzc2lvbmFsc3xlbnwwfHx8fDE3NzAxNDQ3NDd8MA&ixlib=rb-4.1.0&q=85" 
-                alt="Equipe Médica" 
-                className="rounded-3xl shadow-2xl w-full h-[500px] object-cover"
-              />
-              <div className="absolute -bottom-6 -right-6 bg-blue-600 text-white rounded-2xl p-8 shadow-2xl">
-                <p className="text-5xl font-bold mb-2">10+</p>
-                <p className="text-sm">Anos de experiência</p>
-              </div>
-            </div>
-            <div>
-              <div className="inline-block mb-4 px-4 py-2 bg-blue-100 rounded-full">
-                <span className="text-blue-700 text-sm font-semibold">Sobre Nós</span>
-              </div>
-              <h3 className="text-4xl font-bold text-gray-900 mb-6">
-                {mockData.about.title}
-              </h3>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                {mockData.about.description}
-              </p>
-              <div className="grid grid-cols-2 gap-6">
-                {mockData.about.values.map((value, index) => (
-                  <div key={index} className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                      <CheckCircle2 className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900 mb-1">{value.title}</h4>
-                      <p className="text-sm text-gray-600">{value.description}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <AboutSection />
 
       {/* Specialties Section */}
       <SpecialtiesSection />
 
       {/* Differentials Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center mb-16">
-            <div className="inline-block mb-4 px-4 py-2 bg-white/20 rounded-full">
-              <span className="text-white text-sm font-semibold">Por Que Escolher a MedPrime</span>
-            </div>
-            <h3 className="text-4xl font-bold mb-4">
-              Nossos Diferenciais
-            </h3>
-            <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-              Compromisso com a excelência no atendimento e cuidado com sua saúde
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {mockData.differentials.map((diff, index) => {
-              const icons = {
-                'Atendimento com Hora Marcada': Clock,
-                'Profissionais Qualificados': Award,
-                'Localização Acessível': MapPin,
-                'Agendamento Rápido': Calendar,
-                'Estrutura Moderna': Heart,
-                'Atendimento Humanizado': Users
-              };
-              const Icon = icons[diff.title] || CheckCircle2;
-              
-              return (
-                <div key={index} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
-                  <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
-                    <Icon className="w-7 h-7 text-blue-600" />
-                  </div>
-                  <h4 className="text-xl font-bold mb-3">{diff.title}</h4>
-                  <p className="text-blue-100 leading-relaxed">{diff.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <DifferentialsSection />
 
       {/* Testimonials Section */}
       <TestimonialsSection />
