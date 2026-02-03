@@ -3,6 +3,8 @@ import { CheckCircle2 } from 'lucide-react';
 import { mockData } from '../data/mock';
 
 export const AboutSection = () => {
+  const values = mockData.about.values;
+  
   return (
     <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
       <div className="container mx-auto px-4">
@@ -29,17 +31,42 @@ export const AboutSection = () => {
               {mockData.about.description}
             </p>
             <div className="grid grid-cols-2 gap-6">
-              {mockData.about.values.map((value, index) => (
-                <div key={index} className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-                  <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <CheckCircle2 className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">{value.title}</h4>
-                    <p className="text-sm text-gray-600">{value.description}</p>
-                  </div>
+              <div className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-blue-600" />
                 </div>
-              ))}
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-1">{values[0].title}</h4>
+                  <p className="text-sm text-gray-600">{values[0].description}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-blue-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-1">{values[1].title}</h4>
+                  <p className="text-sm text-gray-600">{values[1].description}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-blue-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-1">{values[2].title}</h4>
+                  <p className="text-sm text-gray-600">{values[2].description}</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <CheckCircle2 className="w-6 h-6 text-blue-600" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-gray-900 mb-1">{values[3].title}</h4>
+                  <p className="text-sm text-gray-600">{values[3].description}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

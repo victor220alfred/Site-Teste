@@ -1,16 +1,9 @@
 import React from 'react';
-import { Clock, Award, MapPin, Calendar, Heart, Users, CheckCircle2 } from 'lucide-react';
+import { Clock, Award, MapPin, Calendar, Heart, Users } from 'lucide-react';
 import { mockData } from '../data/mock';
 
 export const DifferentialsSection = () => {
-  const iconMap = {
-    'Atendimento com Hora Marcada': Clock,
-    'Profissionais Qualificados': Award,
-    'Localização Acessível': MapPin,
-    'Agendamento Rápido': Calendar,
-    'Estrutura Moderna': Heart,
-    'Atendimento Humanizado': Users
-  };
+  const diffs = mockData.differentials;
 
   return (
     <section className="py-20 bg-gradient-to-br from-blue-600 to-blue-700 text-white relative overflow-hidden">
@@ -31,19 +24,53 @@ export const DifferentialsSection = () => {
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {mockData.differentials.map((diff, index) => {
-            const Icon = iconMap[diff.title] || CheckCircle2;
-            
-            return (
-              <div key={index} className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
-                <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
-                  <Icon className="w-7 h-7 text-blue-600" />
-                </div>
-                <h4 className="text-xl font-bold mb-3">{diff.title}</h4>
-                <p className="text-blue-100 leading-relaxed">{diff.description}</p>
-              </div>
-            );
-          })}
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
+            <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
+              <Clock className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xl font-bold mb-3">{diffs[0].title}</h4>
+            <p className="text-blue-100 leading-relaxed">{diffs[0].description}</p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
+            <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
+              <Award className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xl font-bold mb-3">{diffs[1].title}</h4>
+            <p className="text-blue-100 leading-relaxed">{diffs[1].description}</p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
+            <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
+              <MapPin className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xl font-bold mb-3">{diffs[2].title}</h4>
+            <p className="text-blue-100 leading-relaxed">{diffs[2].description}</p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
+            <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
+              <Calendar className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xl font-bold mb-3">{diffs[3].title}</h4>
+            <p className="text-blue-100 leading-relaxed">{diffs[3].description}</p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
+            <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
+              <Heart className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xl font-bold mb-3">{diffs[4].title}</h4>
+            <p className="text-blue-100 leading-relaxed">{diffs[4].description}</p>
+          </div>
+          
+          <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 border border-white/20">
+            <div className="w-14 h-14 bg-white rounded-xl flex items-center justify-center mb-4">
+              <Users className="w-7 h-7 text-blue-600" />
+            </div>
+            <h4 className="text-xl font-bold mb-3">{diffs[5].title}</h4>
+            <p className="text-blue-100 leading-relaxed">{diffs[5].description}</p>
+          </div>
         </div>
       </div>
     </section>
